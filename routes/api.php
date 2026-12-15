@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AnnouncementController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ChatbotController;
 use App\Http\Controllers\Api\V1\EventController;
+use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\ScheduleController;
 use App\Http\Controllers\Api\V1\StudentController;
@@ -11,14 +12,7 @@ use App\Http\Middleware\EnsureIsAdmin;
 use App\Http\Middleware\EnsureIsFaculty;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/v1/health', function () {
-    return response()->json([
-        'success' => true,
-        'message' => 'CampusConnect API is running.',
-        'version' => '1.0.0',
-        'timestamp' => now()->toDateTimeString(),
-    ]);
-});
+Route::get('/v1/health', HealthController::class);
 
 Route::prefix('v1/auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
